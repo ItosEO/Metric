@@ -1,5 +1,13 @@
 [
   {
+    "versionName": "v2.4.0-release",
+    "versionCode": 1172,
+    "publishedAt": "2026-11-28T17:30:13Z",
+    "channel": "release",
+    "note": "## 变更\n\n> 建议更新，本次存在服务接口更新，后续会停止兼容\n\n### 温度监视器\n- 新增 Camera 温度监测\n\n### 悬浮窗\n- 调整悬浮窗模糊逻辑，静置一段时间后会关闭模糊以减小开销\n- 调整进程监视器为实心，优化分段选择器样式\n- 修复开启无障碍叠加层后，更新软件导致悬浮窗无法使用\n\n### 线程分配\n- 优化 HyperOS 上的线程分配策略\n\n### UI 界面\n- 调整帧率记录列表页底部小白条沉浸逻辑\n\n### 其他\n- 优化后台保活策略\n- 优化部分页面交互问题\n- 修复错误的日志输出等级\n\n---\n\n## Changes\n\n> Update recommended; this release includes service interface updates, and backward compatibility will be discontinued in the future.\n\n### Temperature Monitor\n- Added Camera temperature monitoring\n\n### Floating Window\n- Adjusted the floating window blur logic; blur will be disabled after being idle for a period of time to reduce overhead\n- Changed the process monitor to solid and optimized the segmented selector style\n- Fixed an issue where the floating window became unusable after updating the software when the accessibility overlay was enabled\n\n### Thread Allocation\n- Optimized the thread allocation strategy on HyperOS\n\n### UI Interface\n- Adjusted the immersive logic for the bottom navigation bar on the frame rate record list page\n\n### Other\n- Optimized the background keep-alive strategy\n- Optimize interaction issues on some pages\n- Fixed incorrect log output levels",
+    "releaseUrl": "https://github.com/ItosEO/Metric/releases/tag/v2.4.0-release"
+  },
+  {
     "versionName": "v2.3.2-release",
     "versionCode": 1163,
     "publishedAt": "2026-11-26T03:39:22Z",
