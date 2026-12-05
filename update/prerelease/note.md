@@ -3,41 +3,39 @@
 > 此版本为预览版，如遇问题请及时通过 TG、邮件、QQ 等方式联系作者反馈
 
 ### 帧率记录
-- 新增基于 BLE 心率广播的心率记录
-- 修复超长时间记录可能出现应用异常崩溃
+
+- 新增实时心率监测，支持通知栏和帧率悬浮窗
+- 新增心率记录，可在 FPS 卡片查看心率记录数据
 
 ### 线程分配
-- 新增基于 eBPF 的线程分配增强
-- 修复 Oiface 状态检测异常
+
+- 优化关键线程选择策略，减少不必要的切换
+- 修复切出游戏、更换关键线程或关闭实时调度后，原线程仍可能保留实时优先级的问题
+- 修复游戏库中 8 个已有预设的游戏未标绿的问题
+- 修复首次自动识别游戏可能覆盖手动选择的问题
 
 ### 性能调控
-- 新增 CPUSET、 CPU/GPU 频率、调速器 锁定及开机自启动
 
-### UI 界面
-- 优化主题设置页面的一些逻辑
-- 调整一些图标
-
-### 其他
-- 优化日志输出，减少不必要的日志打印
+- 优化调速器参数页面，更加直观
 
 ---
 
 ## Changes
 
-> This is a preview version. If you encounter any issues, please contact the author via TG, email, QQ, etc. to provide feedback.
+> Preview build. Please report issues via Telegram, email, or QQ.
 
 ### Frame Rate Recording
-- Fixed potential application crashes during extremely long recording sessions
+
+- Added real-time heart rate monitoring, with support for notifications and a frame rate floating window
+- Added heart rate records; heart rate record data can be viewed in the FPS card
 
 ### Thread Allocation
-- Added eBPF-based thread allocation enhancement
-- Fixed abnormal Oiface status detection
+
+- Reduced unnecessary switches between key threads.
+- Leaving a game, changing key threads, or disabling real-time scheduling now restores the original thread priority.
+- Fixed missing green preset indicators for 8 games in the library.
+- Initial game detection now preserves manual selections.
 
 ### Performance Tuning
-- Added CPUSET, CPU/GPU frequency, governor locking, and auto-start on boot
 
-### UI Interface
-- Optimized some logic on the theme settings page
-
-### Others
-- Optimized log output to reduce unnecessary log printing
+- Optimized the governor parameter page to make it more intuitive.

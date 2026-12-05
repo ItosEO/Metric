@@ -1,5 +1,13 @@
 [
   {
+    "versionName": "v2.5.0-prerelease4",
+    "versionCode": 1188,
+    "publishedAt": "2026-12-05T15:10:26Z",
+    "channel": "prerelease",
+    "note": "## 变更\n\n> 此版本为预览版，如遇问题请及时通过 TG、邮件、QQ 等方式联系作者反馈\n\n### 帧率记录\n\n- 新增实时心率监测，支持通知栏和帧率悬浮窗\n- 新增心率记录，可在 FPS 卡片查看心率记录数据\n\n### 线程分配\n\n- 优化关键线程选择策略，减少不必要的切换\n- 修复切出游戏、更换关键线程或关闭实时调度后，原线程仍可能保留实时优先级的问题\n- 修复游戏库中 8 个已有预设的游戏未标绿的问题\n- 修复首次自动识别游戏可能覆盖手动选择的问题\n\n### 性能调控\n\n- 优化调速器参数页面，更加直观\n\n---\n\n## Changes\n\n> Preview build. Please report issues via Telegram, email, or QQ.\n\n### Frame Rate Recording\n\n- Added real-time heart rate monitoring, with support for notifications and a frame rate floating window\n- Added heart rate records; heart rate record data can be viewed in the FPS card\n\n### Thread Allocation\n\n- Reduced unnecessary switches between key threads.\n- Leaving a game, changing key threads, or disabling real-time scheduling now restores the original thread priority.\n- Fixed missing green preset indicators for 8 games in the library.\n- Initial game detection now preserves manual selections.\n\n### Performance Tuning\n\n- Optimized the governor parameter page to make it more intuitive.",
+    "releaseUrl": "https://github.com/ItosEO/Metric/releases/tag/v2.5.0-prerelease4"
+  },
+  {
     "versionName": "v2.5.0-prerelease3",
     "versionCode": 1182,
     "publishedAt": "2026-12-02T15:48:52Z",
