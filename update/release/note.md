@@ -1,47 +1,65 @@
 ## 变更
 
-> 建议更新，本次存在服务接口更新，后续会停止兼容
+> 建议更新，近期存在服务接口更新，后续会停止兼容旧版本
 
-### 温度监视器
-- 新增 Camera 温度监测
+### 帧率记录
 
-### 悬浮窗
-- 调整悬浮窗模糊逻辑，静置一段时间后会关闭模糊以减小开销
-- 调整进程监视器为实心，优化分段选择器样式
-- 修复开启无障碍叠加层后，更新软件导致悬浮窗无法使用
+- 新增基于 BLE 心率广播的心率记录（功能-帧率记录-右上角）
+- 新增帧率悬浮窗与通知支持显示实时心率数据
+- 修复超长时间记录可能出现应用异常崩溃
 
 ### 线程分配
-- 优化 HyperOS 上的线程分配策略
+
+- 新增基于 eBPF 的线程分配增强
+- 修复 Oiface 状态检测异常
+- 优化关键线程选择策略，减少不必要的切换
+- 修复切出游戏、更换关键线程或关闭实时调度后，原线程仍可能保留实时优先级的问题
+- 修复游戏库中 8 个已有预设的游戏未标绿的问题
+- 修复首次自动识别游戏可能覆盖手动选择的问题
+
+### 性能调控
+
+- 新增 CPUSET、 CPU/GPU 频率、调速器 锁定及开机自启动
 
 ### UI 界面
-- 调整帧率记录列表页底部小白条沉浸逻辑
+
+- 优化主题设置页面的一些逻辑
+- 调整一些图标
 
 ### 其他
-- 优化后台保活策略
-- 优化部分页面交互问题
-- 修复错误的日志输出等级
+
+- 优化日志输出，减少不必要的日志打印
 
 ---
 
 ## Changes
 
-> Update recommended; this release includes service interface updates, and backward compatibility will be discontinued in the future.
+> Recommend updating. There have been recent service interface updates, and compatibility with older versions will be discontinued in the future.
 
-### Temperature Monitor
-- Added Camera temperature monitoring
+### Frame Rate Recording
 
-### Floating Window
-- Adjusted the floating window blur logic; blur will be disabled after being idle for a period of time to reduce overhead
-- Changed the process monitor to solid and optimized the segmented selector style
-- Fixed an issue where the floating window became unusable after updating the software when the accessibility overlay was enabled
+- Added heart rate recording based on BLE heart rate broadcast (Features - Frame Rate Recording - top right corner)
+- Added support for the frame rate floating window and notifications to display real-time heart rate data
+- Fixed a crash that could occur during very long recordings.
 
 ### Thread Allocation
-- Optimized the thread allocation strategy on HyperOS
 
-### UI Interface
-- Adjusted the immersive logic for the bottom navigation bar on the frame rate record list page
+- Added eBPF support for thread allocation.
+- Fixed Oiface status detection.
+- Reduced unnecessary switches between key threads.
+- Leaving a game, changing key threads, or disabling real-time scheduling now restores the original thread priority.
+- Fixed missing green preset indicators for 8 games in the library.
+- Initial game detection now preserves manual selections.
+
+### Performance Tuning
+
+- Added locking and apply-on-boot support for cpusets, CPU/GPU frequencies, and governors.
+
+### UI
+
+- Improved theme settings behavior.
+- Updated several icons.
 
 ### Other
-- Optimized the background keep-alive strategy
-- Optimize interaction issues on some pages
-- Fixed incorrect log output levels
+
+- Reduced unnecessary logging.
