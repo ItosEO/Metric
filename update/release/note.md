@@ -4,31 +4,29 @@
 
 ### 帧率记录
 
-- 新增基于 BLE 心率广播的心率记录（功能-帧率记录-右上角）
-- 新增帧率悬浮窗与通知支持显示实时心率数据
-- 修复超长时间记录可能出现应用异常崩溃
+- 重构网络记录
+```
+将「记录延迟」拆分为独立开关 
+Root 模式改为基于 eBPF 的被动采集，无需经过 VPN，应该不会被腾讯误封
+Shell 模式默认免 VPN 直接记录游戏上下行流量，仅在开启「记录延迟」时启用 VPN
+优化网络详情图表显示
+```
+- 新增过滤 Network 图表
+- 新增 ColorOS 记录智慧云加速状态
+- 优化图表过滤选择弹窗样式
+- 调整 ADFR 为 ExTouch
 
-### 线程分配
+### 更多功能
 
-- 新增基于 eBPF 的线程分配增强
-- 修复 Oiface 状态检测异常
-- 优化关键线程选择策略，减少不必要的切换
-- 修复切出游戏、更换关键线程或关闭实时调度后，原线程仍可能保留实时优先级的问题
-- 修复游戏库中 8 个已有预设的游戏未标绿的问题
-- 修复首次自动识别游戏可能覆盖手动选择的问题
+- 新增强开智慧云加速（更多功能 - ColorOS 专属），OPPO 这个智慧云加速其实还可以，然后现在就是能把它当做一个正常的加速器用
 
-### 性能调控
+### 悬浮窗
 
-- 新增 CPUSET、 CPU/GPU 频率、调速器 锁定及开机自启动
+- 调整悬浮窗比例调节 Sheet 为 COUI-Kit 实现
 
 ### UI 界面
 
-- 优化主题设置页面的一些逻辑
-- 调整一些图标
-
-### 其他
-
-- 优化日志输出，减少不必要的日志打印
+- 替换部分图标样式
 
 ---
 
@@ -38,28 +36,26 @@
 
 ### Frame Rate Recording
 
-- Added heart rate recording based on BLE heart rate broadcast (Features - Frame Rate Recording - top right corner)
-- Added support for the frame rate floating window and notifications to display real-time heart rate data
-- Fixed a crash that could occur during very long recordings.
+- Refactored network recording
+```
+Split "Record Latency" into an independent toggle.
+Change Root mode to eBPF-based passive collection, which does not need to go through a VPN and should not be mistakenly blocked by Tencent.
+Shell mode records game upstream and downstream traffic directly without a VPN by default, and enables VPN only when "Record Latency" is turned on to optimize the network.
+Details charts display.
+```
+- Added filtering to the Network chart
+- Added ColorOS recording of the smart cloud acceleration status
+- Optimized the style of the chart filter selection popup
+- Adjusted ADFR to ExTouch
 
-### Thread Allocation
+### More Features
 
-- Added eBPF support for thread allocation.
-- Fixed Oiface status detection.
-- Reduced unnecessary switches between key threads.
-- Leaving a game, changing key threads, or disabling real-time scheduling now restores the original thread priority.
-- Fixed missing green preset indicators for 8 games in the library.
-- Initial game detection now preserves manual selections.
+- Added the option to force-enable Smart Cloud Acceleration (More Features - ColorOS exclusive). OPPO's Smart Cloud Acceleration is actually pretty decent, and now it can be used as a normal accelerator.
 
-### Performance Tuning
+### Floating Window
 
-- Added locking and apply-on-boot support for cpusets, CPU/GPU frequencies, and governors.
+- Adjust the floating window ratio adjustment Sheet to be implemented with COUI-Kit
 
-### UI
+### UI Interface
 
-- Improved theme settings behavior.
-- Updated several icons.
-
-### Other
-
-- Reduced unnecessary logging.
+- Replace some icon styles
