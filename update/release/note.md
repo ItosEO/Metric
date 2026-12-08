@@ -4,29 +4,15 @@
 
 ### 帧率记录
 
-- 重构网络记录
-```
-将「记录延迟」拆分为独立开关 
-Root 模式改为基于 eBPF 的被动采集，无需经过 VPN，应该不会被腾讯误封
-Shell 模式默认免 VPN 直接记录游戏上下行流量，仅在开启「记录延迟」时启用 VPN
-优化网络详情图表显示
-```
-- 新增过滤 Network 图表
-- 新增 ColorOS 记录智慧云加速状态
-- 优化图表过滤选择弹窗样式
-- 调整 ADFR 为 ExTouch
-
-### 更多功能
-
-- 新增强开智慧云加速（更多功能 - ColorOS 专属），OPPO 这个智慧云加速其实还可以，然后现在就是能把它当做一个正常的加速器用
-
-### 悬浮窗
-
-- 调整悬浮窗比例调节 Sheet 为 COUI-Kit 实现
+- 新增记录手动裁切，可以裁掉局外、加载、菜单等场景
+- 优化滑动选点 Tooltip 数据展示样式
 
 ### UI 界面
 
-- 替换部分图标样式
+- 优化顶栏色彩，新增渐进染色
+- 优化激活引导页样式
+- 大幅优化界面性能，减少卡顿掉帧
+- 修复长截图时过度滑动
 
 ---
 
@@ -36,26 +22,11 @@ Shell 模式默认免 VPN 直接记录游戏上下行流量，仅在开启「记
 
 ### Frame Rate Recording
 
-- Refactored network recording
-```
-Split "Record Latency" into an independent toggle.
-Change Root mode to eBPF-based passive collection, which does not need to go through a VPN and should not be mistakenly blocked by Tencent.
-Shell mode records game upstream and downstream traffic directly without a VPN by default, and enables VPN only when "Record Latency" is turned on to optimize the network.
-Details charts display.
-```
-- Added filtering to the Network chart
-- Added ColorOS recording of the smart cloud acceleration status
-- Optimized the style of the chart filter selection popup
-- Adjusted ADFR to ExTouch
-
-### More Features
-
-- Added the option to force-enable Smart Cloud Acceleration (More Features - ColorOS exclusive). OPPO's Smart Cloud Acceleration is actually pretty decent, and now it can be used as a normal accelerator.
-
-### Floating Window
-
-- Adjust the floating window ratio adjustment Sheet to be implemented with COUI-Kit
+- Added manual cropping for new records, allowing removal of out-of-game, loading, menu, and other scenes
+- Optimized the Tooltip data display style for sliding point selection
 
 ### UI Interface
 
-- Replace some icon styles
+- Optimized the top bar colors and added progressive tinting
+- Significantly optimized interface performance
+- Fix excessive scrolling during long screenshot capture
