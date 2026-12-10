@@ -4,29 +4,22 @@
 
 ### 帧率记录
 
-- 新增记录手动裁切，可以裁掉局外、加载、菜单等场景
-- 优化滑动选点 Tooltip 数据展示样式
-
-### UI 界面
-
-- 优化顶栏色彩，新增渐进染色
-- 优化激活引导页样式
-- 大幅优化界面性能，减少卡顿掉帧
-- 修复长截图时过度滑动
+- 新增 SFDrop 采集，替代 Discard
+  SFDrop 为估算数据，指游戏已提交但被 SurfaceFliger 丢弃的帧
+  OriginOS 默认开启，其他设备需在帧率记录-右上角设置手动开启
+  非 ROOT 默认因权限问题仍使用之前的 Discard 监测逻辑
+- 优化详情页智慧云加速状态显示逻辑
 
 ---
 
 ## Changes
 
-> Recommend updating. There have been recent service interface updates, and compatibility with older versions will be discontinued in the future.
+> Recommend updating, recent service interface updates have been introduced, and compatibility with older versions will be discontinued in the future.
 
 ### Frame Rate Recording
 
-- Added manual cropping for new records, allowing removal of out-of-game, loading, menu, and other scenes
-- Optimized the Tooltip data display style for sliding point selection
-
-### UI Interface
-
-- Optimized the top bar colors and added progressive tinting
-- Significantly optimized interface performance
-- Fix excessive scrolling during long screenshot capture
+- Added SFDrop collection, replacing Discard
+  SFDrop is estimated data, referring to frames submitted by the game but dropped by SurfaceFlinger
+  Enabled by default on OriginOS; on other devices, it needs to be manually enabled in Frame Rate Recording - Settings in the top right corner
+  Non-ROOT devices default to using the previous Discard monitoring logic due to permission issues
+- Optimized the display logic of the Smart Cloud Acceleration status on the details page

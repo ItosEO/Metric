@@ -1,5 +1,13 @@
 [
   {
+    "versionName": "v2.6.2-release",
+    "versionCode": 1208,
+    "publishedAt": "2026-12-10T08:28:55Z",
+    "channel": "release",
+    "note": "## 变更\n\n> 建议更新，近期存在服务接口更新，后续会停止兼容旧版本\n\n### 帧率记录\n\n- 新增 SFDrop 采集，替代 Discard\n  SFDrop 为估算数据，指游戏已提交但被 SurfaceFliger 丢弃的帧\n  OriginOS 默认开启，其他设备需在帧率记录-右上角设置手动开启\n  非 ROOT 默认因权限问题仍使用之前的 Discard 监测逻辑\n- 优化详情页智慧云加速状态显示逻辑\n\n---\n\n## Changes\n\n> Recommend updating, recent service interface updates have been introduced, and compatibility with older versions will be discontinued in the future.\n\n### Frame Rate Recording\n\n- Added SFDrop collection, replacing Discard\n  SFDrop is estimated data, referring to frames submitted by the game but dropped by SurfaceFlinger\n  Enabled by default on OriginOS; on other devices, it needs to be manually enabled in Frame Rate Recording - Settings in the top right corner\n  Non-ROOT devices default to using the previous Discard monitoring logic due to permission issues\n- Optimized the display logic of the Smart Cloud Acceleration status on the details page",
+    "releaseUrl": "https://github.com/ItosEO/Metric/releases/tag/v2.6.2-release"
+  },
+  {
     "versionName": "v2.6.1-release",
     "versionCode": 1204,
     "publishedAt": "2026-12-08T11:13:22Z",
