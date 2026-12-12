@@ -1,41 +1,65 @@
 ## 变更
 
-> 此版本为预览版，如遇问题请及时通过 TG、邮件、QQ 等方式联系作者反馈
+> 建议更新，近期存在服务接口更新，后续会停止兼容旧版本
+
+### 屏幕亮度
+
+- 新增屏幕亮度监测，支持 ColorOS 和 OriginOS（需 Metric Pro）
+- 「负载监视器」更名为「系统监视器」，展开后可查看实时亮度（Nit）
+- 帧率记录新增亮度曲线，亮度数据支持备份和导出
 
 ### 帧率记录
 
-- 新增实时心率监测，支持通知栏和帧率悬浮窗
-- 新增心率记录，可在 FPS 卡片查看心率记录数据
+- 点击 FPS 图例可切换电池温度、延迟、心率和亮度曲线，再次点击可隐藏
+- 修复查看不含网络数据的帧率记录时可能闪退的问题
+- 修复同时录制帧率和监控线程时，线程负载可能不准确的问题
+- 修复同时使用其他性能分析工具时 CPU Cycles 可能偏低的问题
 
-### 线程分配
+### 上位机
 
-- 优化关键线程选择策略，减少不必要的切换
-- 修复切出游戏、更换关键线程或关闭实时调度后，原线程仍可能保留实时优先级的问题
-- 修复游戏库中 8 个已有预设的游戏未标绿的问题
-- 修复首次自动识别游戏可能覆盖手动选择的问题
+- 上位机和分享页同步支持点击 FPS 图例切换曲线
+- 减少录制时重复采集帧率的开销
 
-### 性能调控
+### UI 界面
 
-- 优化调速器参数页面，更加直观
+- 优化 LiquidGlass 底栏的跟手光效果
+
+### 其他
+
+- 修复 Task FPS 回调中断后仍沿用上一次帧率的问题
+- 优化 Daemon 采样逻辑，减少停止监控后的资源占用
+- 修复进程重启后「App 实时通知」开关可能自动关闭的问题
 
 ---
 
 ## Changes
 
-> Preview build. Please report issues via Telegram, email, or QQ.
+> We recommend updating. Following recent service API changes, support for older versions will be phased out.
+
+### Screen Brightness
+
+- Added screen brightness monitoring on ColorOS and OriginOS (requires Metric Pro)
+- Renamed Load Monitor to System Monitor and added live brightness readings in nits to the expanded view
+- Added a brightness curve to frame rate records and included brightness data in backups and exports
 
 ### Frame Rate Recording
 
-- Added real-time heart rate monitoring, with support for notifications and a frame rate floating window
-- Added heart rate records; heart rate record data can be viewed in the FPS card
+- Tap the FPS legend to switch between battery temperature, ping, heart rate, and brightness, or tap the selected item to hide it
+- Fixed a crash when opening records without network data
+- Fixed inaccurate thread load readings when recording and monitoring at the same time
+- Fixed low CPU Cycles readings when other profiling tools were running
 
-### Thread Allocation
+### Metric Desktop
 
-- Reduced unnecessary switches between key threads.
-- Leaving a game, changing key threads, or disabling real-time scheduling now restores the original thread priority.
-- Fixed missing green preset indicators for 8 games in the library.
-- Initial game detection now preserves manual selections.
+- Added FPS legend controls to Metric Desktop and shared records
+- Reduced redundant sampling during frame rate recording
 
-### Performance Tuning
+### User Interface
 
-- Optimized the governor parameter page to make it more intuitive.
+- Improved how the highlight follows your finger on the LiquidGlass bottom bar
+
+### Other
+
+- Fixed stale frame rate readings after Task FPS callbacks stopped
+- Reduced background resource use after monitoring stops
+- Fixed an issue that could disable real-time notifications when the app restarted
