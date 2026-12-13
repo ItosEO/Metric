@@ -1,57 +1,82 @@
 ## 变更
 
-> 建议更新，近期存在服务接口更新，后续会停止兼容旧版本
+> 服务接口已更新，后续将停止兼容旧版本，建议尽快升级
 
-### 上位机
+### 屏幕亮度
 
-- 新增 Metric 上位机，支持 Windows x64 和 macOS arm64
-- 支持通过 USB 或局域网连接手机，下载入口在「设置 - 上位机连接」
-- 支持在电脑上实时监控手机性能、控制帧率录制
-- 支持查看和导出帧率记录、进程记录
-- 支持进程管理和应用管理
+- 新增屏幕亮度监测，支持 ColorOS 和 OriginOS（需 Metric Pro）
+- 「负载监视器」更名为「系统监视器」，展开后可查看实时亮度（Nit）
+- 帧率记录新增亮度曲线，亮度数据支持备份和导出
 
 ### 帧率记录
 
-- 修复 CPU Cycles 图表左侧刻度重叠的问题
+- 点击 FPS 图例可切换电池温度、延迟、心率和亮度曲线，再次点击可隐藏
+- FPS 图例下方显示所选曲线的最大值、最小值和平均值
+- 修复查看不含网络数据的帧率记录时可能闪退的问题
+- 修复同时录制帧率和监控线程时，线程负载可能不准确的问题
+- 修复同时使用其他性能分析工具时 CPU Cycles 可能偏低的问题
 
-### 悬浮窗
+### 进程管理
 
-- 优化迷你监视器样式，新增 GPU 负载柱状条
+- 新增进程管理和进程监视器查看 ColorOS 记忆后台评分（C17 及以上）
+- 新增进程监视器区分应用分身
 
-### 更多功能
+### 上位机与分享页
 
-- 优化 ColorOS 锁定刷新率，解决部分设备无效的问题
+- 上位机支持显示实时亮度
+- 上位机和分享页可点击 FPS 图例切换曲线并查看统计值
+- 减少录制时重复采集帧率的开销
 
-### UI 界面
+### 界面
 
-- 调整一些图标
+- 优化 LiquidGlass 底栏的跟手光效果
+- 更新「关于」页面的按钮和图标样式
+
+### 其他
+
+- 修复 Task FPS 回调中断后仍沿用上一次帧率的问题
+- 优化 Daemon 采样逻辑，减少停止监控后的资源占用
+- 修复服务重启后「App 实时通知」开关可能自动关闭的问题
 
 ---
 
 ## Changes
 
-> We recommend updating. Following recent service API changes, support for older versions will be phased out.
+> Please update soon as we phase out support for older versions following service API changes.
 
-### Metric Desktop
+### Screen Brightness
 
-- Added Metric Desktop for Windows x64 and macOS arm64
-- Connect over USB or a local network (download via Settings - Desktop Connection)
-- Monitor phone performance in real time and control frame rate recording from your computer
-- View and export frame rate and process records
-- Manage processes and apps
+- Added screen brightness monitoring on ColorOS and OriginOS (requires Metric Pro)
+- Renamed Load Monitor to System Monitor and added live brightness readings in nits to the expanded view
+- Added a brightness curve to frame rate records and included brightness data in backups and exports
 
 ### Frame Rate Recording
 
-- Fixed overlapping labels on the left axis of the CPU Cycles chart
+- Tap the FPS legend to switch between battery temperature, ping, heart rate, and brightness, or tap the selected item to hide it
+- The maximum, minimum, and average for the selected metric now appear below the FPS legend
+- Fixed a crash when opening records without network data
+- Fixed inaccurate thread load readings when recording and monitoring at the same time
+- Fixed low CPU Cycles readings when other profiling tools were running
 
-### Floating Window
+### Process Manager
 
-- Updated the mini monitor layout and added a GPU load bar
+- View ColorOS background retention scores in Process Manager and Process Monitor on Android 17 or later
+- Added a guide explaining blended predictions and base AppCare scores
+- Process Monitor now distinguishes cloned apps and shows six full rows of processes
 
-### More Features
+### Metric Desktop and Shared Records
 
-- Fixed an issue that prevented refresh rate locking on some ColorOS devices
+- See live brightness on the desktop overview and track brightness trends in Live Monitor
+- Use the FPS legend in Metric Desktop and shared records to switch metrics and view their statistics
+- Reduced redundant sampling during frame rate recording
 
 ### User Interface
 
-- Updated several icons
+- Improved how the highlight follows your finger on the LiquidGlass bottom bar
+- Updated the buttons and icons on the About screen
+
+### Other
+
+- Fixed stale frame rate readings after Task FPS callbacks stopped
+- Reduced background resource use after monitoring stops
+- Fixed an issue that could disable real-time notifications when the Daemon restarted
