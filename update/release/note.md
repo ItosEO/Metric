@@ -2,41 +2,31 @@
 
 > 服务接口已更新，后续将停止兼容旧版本，建议尽快升级
 
-### 屏幕亮度
+### 监视器
 
-- 新增屏幕亮度监测，支持 ColorOS 和 OriginOS（需 Metric Pro）
-- 「负载监视器」更名为「系统监视器」，展开后可查看实时亮度（Nit）
-- 帧率记录新增亮度曲线，亮度数据支持备份和导出
+- 系统监视器新增 GPU 显存和 SOC 详细功耗监控
+- 系统监视器新增自定义显示项（悬浮窗管理器 - 编辑）
 
 ### 帧率记录
 
-- 点击 FPS 图例可切换电池温度、延迟、心率和亮度曲线，再次点击可隐藏
-- FPS 图例下方显示所选曲线的最大值、最小值和平均值
-- 修复查看不含网络数据的帧率记录时可能闪退的问题
-- 修复同时录制帧率和监控线程时，线程负载可能不准确的问题
-- 修复同时使用其他性能分析工具时 CPU Cycles 可能偏低的问题
+- 大幅优化记录自动裁切算法效果
+- 优化手动裁切逻辑，解决一个很离谱的问题
 
-### 进程管理
+### 更多功能
 
-- 新增进程管理和进程监视器查看 ColorOS 记忆后台评分（C17 及以上）
-- 新增进程监视器区分应用分身
+- 新增“其他”分组，包含 UFS 寿命查询、FSTRIM、亮度调节等功能
+- 新增“开发者工具”分组，包含日志转储、远程调试等功能
+- 日志转储支持可视化自定义参数
+- 修复 ColorOS 上超频刷新率档位无法正常切换
 
-### 上位机与分享页
+### UI 界面
 
-- 上位机支持显示实时亮度
-- 上位机和分享页可点击 FPS 图例切换曲线并查看统计值
-- 减少录制时重复采集帧率的开销
+- 焕新图标设计
+- 调整流光轮廓为默认关闭
 
-### 界面
+### 
 
-- 优化 LiquidGlass 底栏的跟手光效果
-- 更新「关于」页面的按钮和图标样式
-
-### 其他
-
-- 修复 Task FPS 回调中断后仍沿用上一次帧率的问题
-- 优化 Daemon 采样逻辑，减少停止监控后的资源占用
-- 修复服务重启后「App 实时通知」开关可能自动关闭的问题
+- 首页新增实时功耗显示
 
 ---
 
@@ -60,13 +50,12 @@
 
 ### Process Manager
 
-- View ColorOS background retention scores in Process Manager and Process Monitor on Android 17 or later
-- Added a guide explaining blended predictions and base AppCare scores
-- Process Monitor now distinguishes cloned apps and shows six full rows of processes
+- Process Manager and Process Monitor now show background retention scores on ColorOS 17 or later
+- Process Monitor now distinguishes cloned apps from the originals
 
 ### Metric Desktop and Shared Records
 
-- See live brightness on the desktop overview and track brightness trends in Live Monitor
+- Metric Desktop now shows live screen brightness
 - Use the FPS legend in Metric Desktop and shared records to switch metrics and view their statistics
 - Reduced redundant sampling during frame rate recording
 

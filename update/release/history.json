@@ -1,5 +1,13 @@
 [
   {
+    "versionName": "v2.9.0-release",
+    "versionCode": 1245,
+    "publishedAt": "2026-12-15T06:27:33Z",
+    "channel": "release",
+    "note": "## 变更\n\n> 服务接口已更新，后续将停止兼容旧版本，建议尽快升级\n\n### 监视器\n\n- 系统监视器新增 GPU 显存和 SOC 详细功耗监控\n- 系统监视器新增自定义显示项（悬浮窗管理器 - 编辑）\n\n### 帧率记录\n\n- 大幅优化记录自动裁切算法效果\n- 优化手动裁切逻辑，解决一个很离谱的问题\n\n### 更多功能\n\n- 新增“其他”分组，包含 UFS 寿命查询、FSTRIM、亮度调节等功能\n- 新增“开发者工具”分组，包含日志转储、远程调试等功能\n- 日志转储支持可视化自定义参数\n- 修复 ColorOS 上超频刷新率档位无法正常切换\n\n### UI 界面\n\n- 焕新图标设计\n- 调整流光轮廓为默认关闭\n\n### \n\n- 首页新增实时功耗显示\n\n---\n\n## Changes\n\n> Please update soon as we phase out support for older versions following service API changes.\n\n### Screen Brightness\n\n- Added screen brightness monitoring on ColorOS and OriginOS (requires Metric Pro)\n- Renamed Load Monitor to System Monitor and added live brightness readings in nits to the expanded view\n- Added a brightness curve to frame rate records and included brightness data in backups and exports\n\n### Frame Rate Recording\n\n- Tap the FPS legend to switch between battery temperature, ping, heart rate, and brightness, or tap the selected item to hide it\n- The maximum, minimum, and average for the selected metric now appear below the FPS legend\n- Fixed a crash when opening records without network data\n- Fixed inaccurate thread load readings when recording and monitoring at the same time\n- Fixed low CPU Cycles readings when other profiling tools were running\n\n### Process Manager\n\n- Process Manager and Process Monitor now show background retention scores on ColorOS 17 or later\n- Process Monitor now distinguishes cloned apps from the originals\n\n### Metric Desktop and Shared Records\n\n- Metric Desktop now shows live screen brightness\n- Use the FPS legend in Metric Desktop and shared records to switch metrics and view their statistics\n- Reduced redundant sampling during frame rate recording\n\n### User Interface\n\n- Improved how the highlight follows your finger on the LiquidGlass bottom bar\n- Updated the buttons and icons on the About screen\n\n### Other\n\n- Fixed stale frame rate readings after Task FPS callbacks stopped\n- Reduced background resource use after monitoring stops\n- Fixed an issue that could disable real-time notifications when the Daemon restarted",
+    "releaseUrl": "https://github.com/ItosEO/Metric/releases/tag/v2.9.0-release"
+  },
+  {
     "versionName": "v2.8.0-release",
     "versionCode": 1233,
     "publishedAt": "2026-12-13T07:14:30Z",
