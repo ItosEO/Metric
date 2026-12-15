@@ -18,54 +18,50 @@
 - 新增“开发者工具”分组，包含日志转储、远程调试等功能
 - 日志转储支持可视化自定义参数
 - 修复 ColorOS 上超频刷新率档位无法正常切换
+- 修复进入开发者工具页时，加载弹窗丢失
 
 ### UI 界面
 
 - 焕新图标设计
 - 调整流光轮廓为默认关闭
+- 新增 COUI 底栏可关闭标签
 
-### 
+### 其他
 
 - 首页新增实时功耗显示
+- 优化实时功耗胶囊样式
 
 ---
 
 ## Changes
 
-> Please update soon as we phase out support for older versions following service API changes.
+> The service API has changed, and support for older versions will be phased out. Please update as soon as possible.
 
-### Screen Brightness
+### System Monitor
 
-- Added screen brightness monitoring on ColorOS and OriginOS (requires Metric Pro)
-- Renamed Load Monitor to System Monitor and added live brightness readings in nits to the expanded view
-- Added a brightness curve to frame rate records and included brightness data in backups and exports
+- System Monitor now shows GPU memory usage and detailed SoC power consumption
+- Customize which metrics System Monitor displays under Overlay Manager → Edit
 
 ### Frame Rate Recording
 
-- Tap the FPS legend to switch between battery temperature, ping, heart rate, and brightness, or tap the selected item to hide it
-- The maximum, minimum, and average for the selected metric now appear below the FPS legend
-- Fixed a crash when opening records without network data
-- Fixed inaccurate thread load readings when recording and monitoring at the same time
-- Fixed low CPU Cycles readings when other profiling tools were running
+- Significantly improved automatic trimming accuracy
+- Improved manual trimming and fixed a particularly frustrating bug
 
-### Process Manager
+### More Features
 
-- Process Manager and Process Monitor now show background retention scores on ColorOS 17 or later
-- Process Monitor now distinguishes cloned apps from the originals
-
-### Metric Desktop and Shared Records
-
-- Metric Desktop now shows live screen brightness
-- Use the FPS legend in Metric Desktop and shared records to switch metrics and view their statistics
-- Reduced redundant sampling during frame rate recording
+- Added an “Other” section for checking remaining UFS life, running FSTRIM, adjusting screen brightness, and more
+- Added a “Developer tools” section for log dumps, remote debugging, and more
+- You can now customize log dump parameters through the graphical interface
+- Fixed an issue that prevented switching between overclocked refresh rates on ColorOS
+- Fixed a missing loading dialog when opening Developer tools
 
 ### User Interface
 
-- Improved how the highlight follows your finger on the LiquidGlass bottom bar
-- Updated the buttons and icons on the About screen
+- Redesigned the icons
+- Luminous contour is now off by default
+- You can now hide labels on the COUI bottom bar
 
 ### Other
 
-- Fixed stale frame rate readings after Task FPS callbacks stopped
-- Reduced background resource use after monitoring stops
-- Fixed an issue that could disable real-time notifications when the Daemon restarted
+- The home screen now shows real-time power consumption
+- Refined the look of the real-time power pill
