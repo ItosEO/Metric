@@ -1,5 +1,13 @@
 [
   {
+    "versionName": "v2.10.0-prerelease1",
+    "versionCode": 1266,
+    "publishedAt": "2026-12-16T18:00:35Z",
+    "channel": "prerelease",
+    "note": "## 变更\n\n### 监视器\n\n- 优化系统监视器编辑页\n- 新增第三方调度模式快捷切换\n\n### 应用管理\n\n- 新增长按提取 APK Item 或 FAB 可直接一键分享\n\n### 第三方调度管理\n\n- 应用户要求，做了这个功能\n- 新增接管第三方调度（如 FAS-RS、Uperf 等）模式切换功能，可自定义应用模式切换\n- 感谢 Scene 引领的调度控制接口\n\n### 线程分配\n\n- 优化自适应分配逻辑，更好的识别负载变化\n- 限制一些广告 SDK 线程\n\n### UI 界面\n\n- 优化帧率记录设置 Sheet\n\n### 其他\n\n- 修复实时功耗读数在切换页面时闪烁的问题\n- 优化实时功耗指示器的样式\n- 优化刷新率配置 Sheet 样式\n- 优化一些细节\n\n---\n\n## Changes\n\n### Monitors\n\n- Improved the System Monitor editor\n\n### Other\n\n- Fixed the issue where real-time power consumption readings flicker when switching pages\n- Optimized the style of the real-time power consumption indicator",
+    "releaseUrl": "https://github.com/ItosEO/Metric/releases/tag/v2.10.0-prerelease1"
+  },
+  {
     "versionName": "v2.8.0-prerelease1",
     "versionCode": 1226,
     "publishedAt": "2026-12-12T16:31:32Z",
