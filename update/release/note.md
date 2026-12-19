@@ -33,14 +33,15 @@
 ### UI 界面
 
 - 优化帧率记录设置 Sheet
-
-### 其他
-
 - 修复实时功耗读数在切换页面时闪烁的问题
 - 优化实时功耗指示器的样式
 - 优化刷新率配置 Sheet 样式
 - 优化一些细节
 - 优化激活页面布局
+
+### 其他
+
+- 新增取消订单
 
 ---
 
@@ -48,31 +49,43 @@
 
 > The service API has changed, and support for older versions will be phased out. Please update as soon as possible.
 
-### System Monitor
+### FPS and Process Recording
 
-- System Monitor now shows GPU memory usage and detailed SoC power consumption
-- Customize which metrics System Monitor displays under Overlay Manager → Edit
+- Record each thread’s CPU wait time percentage (Wait) and scheduling count (Pcount)
+- Drag across a thread chart to select a data point
+- View your recording history without activating Metric
+- In FPS recording settings, you can now choose to calculate FPS lows from frame times
+- Import and export recording files
 
-### Frame Rate Recording
+### Monitor
 
-- Significantly improved automatic trimming accuracy
-- Improved manual trimming and fixed a particularly frustrating bug
+- Improved the system monitor editor
+- Added a shortcut for switching third-party scheduler modes
 
-### More Features
+### App Management
 
-- Added an “Other” section for checking remaining UFS life, running FSTRIM, adjusting screen brightness, and more
-- Added a “Developer tools” section for log dumps, remote debugging, and more
-- You can now customize log dump parameters through the graphical interface
-- Fixed an issue that prevented switching between overclocked refresh rates on ColorOS
-- Fixed a missing loading dialog when opening Developer tools
+- Long-press “Extract APK” or the floating action button to share APKs directly
+
+### Third-Party Scheduler Management
+
+- Added this feature at users’ request
+- Metric can now switch modes for third-party schedulers such as FAS-RS and Uperf, with custom settings for each app
+- Thanks to Scene for pioneering the scheduler control interface
+
+### Thread Allocation
+
+- Improved adaptive thread allocation to better detect changes in workload
+- Restricted some threads used by ad SDKs
 
 ### User Interface
 
-- Redesigned the icons
-- Luminous contour is now off by default
-- You can now hide labels on the COUI bottom bar
+- Improved the FPS recording settings sheet
+- Fixed an issue that caused real-time power readings to flicker when switching pages
+- Refined the appearance of the real-time power indicator
+- Refined the layout of the refresh rate settings sheet
+- Polished several UI details
+- Improved the layout of the activation screen
 
 ### Other
 
-- The home screen now shows real-time power consumption
-- Refined the look of the real-time power pill
+- Added a “Cancel payment” button for pending orders
