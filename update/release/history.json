@@ -1,5 +1,13 @@
 [
   {
+    "versionName": "v2.10.0-release",
+    "versionCode": 1277,
+    "publishedAt": "2026-12-19T06:18:11Z",
+    "channel": "release",
+    "note": "## 变更\n\n> 服务接口已更新，后续将停止兼容旧版本，建议尽快升级\n\n### 帧率、进程记录\n\n- 新增对于线程等待时间占比(Wait)、Pcount 记录\n- 新增线程滑动选点\n- 新增未激活的状态下查看历史记录\n- 支持在帧率记录设置切换为帧时间序列的 low 帧算法\n- 新增导入和导出记录文件\n\n### 监视器\n\n- 优化系统监视器编辑页\n- 新增第三方调度模式快捷切换\n\n### 应用管理\n\n- 新增长按提取 APK Item 或 FAB 可直接一键分享\n\n### 第三方调度管理\n\n- 应用户要求，做了这个功能\n- 新增接管第三方调度（如 FAS-RS、Uperf 等）模式切换功能，可自定义应用模式切换\n- 感谢 Scene 引领的调度控制接口\n\n### 线程分配\n\n- 优化自适应分配逻辑，更好的识别负载变化\n- 限制一些广告 SDK 线程\n\n### UI 界面\n\n- 优化帧率记录设置 Sheet\n\n### 其他\n\n- 修复实时功耗读数在切换页面时闪烁的问题\n- 优化实时功耗指示器的样式\n- 优化刷新率配置 Sheet 样式\n- 优化一些细节\n- 优化激活页面布局\n\n---\n\n## Changes\n\n> The service API has changed, and support for older versions will be phased out. Please update as soon as possible.\n\n### System Monitor\n\n- System Monitor now shows GPU memory usage and detailed SoC power consumption\n- Customize which metrics System Monitor displays under Overlay Manager → Edit\n\n### Frame Rate Recording\n\n- Significantly improved automatic trimming accuracy\n- Improved manual trimming and fixed a particularly frustrating bug\n\n### More Features\n\n- Added an “Other” section for checking remaining UFS life, running FSTRIM, adjusting screen brightness, and more\n- Added a “Developer tools” section for log dumps, remote debugging, and more\n- You can now customize log dump parameters through the graphical interface\n- Fixed an issue that prevented switching between overclocked refresh rates on ColorOS\n- Fixed a missing loading dialog when opening Developer tools\n\n### User Interface\n\n- Redesigned the icons\n- Luminous contour is now off by default\n- You can now hide labels on the COUI bottom bar\n\n### Other\n\n- The home screen now shows real-time power consumption\n- Refined the look of the real-time power pill",
+    "releaseUrl": "https://github.com/ItosEO/Metric/releases/tag/v2.10.0-release"
+  },
+  {
     "versionName": "v2.9.1-release",
     "versionCode": 1251,
     "publishedAt": "2026-12-15T11:14:04Z",
