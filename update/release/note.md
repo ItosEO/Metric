@@ -2,90 +2,62 @@
 
 > 服务接口已更新，后续将停止兼容旧版本，建议尽快升级
 
-### 帧率、进程记录
+### 分区管理
 
-- 新增对于线程等待时间占比(Wait)、Pcount 记录
-- 新增线程滑动选点
-- 新增未激活的状态下查看历史记录
-- 支持在帧率记录设置切换为帧时间序列的 low 帧算法
-- 新增导入和导出记录文件
+- 新增分区管理功能
+- 支持提取、刷写和擦除分区
+- 同时支持物理与逻辑分区(vendor_dlkm 等)
+- 支持 AK3 内核刷入
+
+### 帧率记录
+
+- 修复云备份时部分数据丢失
 
 ### 监视器
 
-- 优化系统监视器编辑页
-- 新增第三方调度模式快捷切换
-
-### 应用管理
-
-- 新增长按提取 APK Item 或 FAB 可直接一键分享
-
-### 第三方调度管理
-
-- 应用户要求，做了这个功能
-- 新增接管第三方调度（如 FAS-RS、Uperf 等）模式切换功能，可自定义应用模式切换
-- 感谢 Scene 引领的调度控制接口
-
-### 线程分配
-
-- 优化自适应分配逻辑，更好的识别负载变化
-- 限制一些广告 SDK 线程
+- 系统监视器支持单独勾选 CPU Cycles 和 IPC
 
 ### UI 界面
 
-- 优化帧率记录设置 Sheet
-- 修复实时功耗读数在切换页面时闪烁的问题
-- 优化实时功耗指示器的样式
-- 优化刷新率配置 Sheet 样式
-- 优化一些细节
-- 优化激活页面布局
+- 焕新图标设计
+- 优化大屏设备上弹窗与 Sheet 的样式
+- 优化一些 Sheet 的样式
+- 调整悬浮窗控制面板始终启用背景模糊
 
 ### 其他
 
-- 新增取消订单
+- 适配 SM8850P 芯片型号映射
+- 修复小概率场景下前台应用获取失败
 
 ---
 
 ## Changes
 
-> The service API has changed, and support for older versions will be phased out. Please update as soon as possible.
+> The service API has been updated. Support for older versions will be discontinued. Please update as soon as possible.
 
-### FPS and Process Recording
+### Partition Management
 
-- Record each thread’s CPU wait time percentage (Wait) and scheduling count (Pcount)
-- Drag across a thread chart to select a data point
-- View your recording history without activating Metric
-- In FPS recording settings, you can now choose to calculate FPS lows from frame times
-- Import and export recording files
+- Added partition management
+- Added support for extracting, flashing, and erasing partitions
+- Added support for physical and logical partitions (such as vendor_dlkm)
+- Added support for flashing AK3 kernels
+
+### FPS Recording
+
+- Fixed partial data loss during cloud backup
 
 ### Monitor
 
-- Improved the system monitor editor
-- Added a shortcut for switching third-party scheduler modes
-
-### App Management
-
-- Long-press “Extract APK” or the floating action button to share APKs directly
-
-### Third-Party Scheduler Management
-
-- Added this feature at users’ request
-- Metric can now switch modes for third-party schedulers such as FAS-RS and Uperf, with custom settings for each app
-- Thanks to Scene for pioneering the scheduler control interface
-
-### Thread Allocation
-
-- Improved adaptive thread allocation to better detect changes in workload
-- Restricted some threads used by ad SDKs
+- You can now select CPU Cycles and IPC separately in the System Monitor
 
 ### User Interface
 
-- Improved the FPS recording settings sheet
-- Fixed an issue that caused real-time power readings to flicker when switching pages
-- Refined the appearance of the real-time power indicator
-- Refined the layout of the refresh rate settings sheet
-- Polished several UI details
-- Improved the layout of the activation screen
+- Refreshed the icon design
+- Improved the style of dialogs and sheets on large-screen devices
+- Improved the style of some sheets
+- Kept background blur enabled for the floating-window control panel
 
 ### Other
 
-- Added a “Cancel payment” button for pending orders
+- Added the SM8850P chip model mapping
+- Fixed foreground app detection failures in rare scenarios
