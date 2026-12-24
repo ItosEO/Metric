@@ -2,32 +2,33 @@
 
 > 服务接口已更新，后续将停止兼容旧版本，建议尽快升级
 
-### 分区管理
+### 帧率与进程记录
 
-- 新增分区管理功能
-- 支持提取、刷写和擦除分区
-- 同时支持物理与逻辑分区(vendor_dlkm 等)
-- 支持 AK3 内核刷入
+- 新增呈现延迟（PT）曲线，可在 FrameTime 图中查看
+- 呈现延迟可以一定程度反映画面显示延迟，可以配合 SFDrop 观察丢帧与呈现延迟之间的关系
+- 这仅是完整触控延迟的一部分，并不代表真实的触控响应速度
+- 新增各 CPU 簇的调速器记录（仅 Root）
+- 优化帧率与进程记录逻辑，解决少数情况下记录异常
 
-### 帧率记录
+### 实时通知与后台运行
 
-- 修复云备份时部分数据丢失
+- 移除 App 实时通知对无障碍服务的依赖
+- 新增实时通知「兼容模式」，通知停止更新时可尝试开启
+- 调整一些内部逻辑
+- 不建议开启无障碍叠加层，这会带来额外的性能开销
 
-### 监视器
+### 性能调控
 
-- 系统监视器支持单独勾选 CPU Cycles 和 IPC
-
-### UI 界面
-
-- 焕新图标设计
-- 优化大屏设备上弹窗与 Sheet 的样式
-- 优化一些 Sheet 的样式
-- 调整悬浮窗控制面板始终启用背景模糊
+- 修复 CPU、GPU 频率和 CPU 调速器锁定失效的问题
+- 修复解除锁定后部分节点权限未恢复的问题
+- 优化锁定图标，区分已生效和待确认两种状态
 
 ### 其他
 
-- 适配 SM8850P 芯片型号映射
-- 修复小概率场景下前台应用获取失败
+- 优化采样逻辑，降低开销
+- 将「第三方调度」更名为「第三方调度接管」
+- 新增官方网站入口，可在「关于」页面访问
+- 更新使用手册内容
 
 ---
 
@@ -35,29 +36,30 @@
 
 > The service API has been updated. Support for older versions will be discontinued. Please update as soon as possible.
 
-### Partition Management
+### FPS and Process Recording
 
-- Added partition management
-- Added support for extracting, flashing, and erasing partitions
-- Added support for physical and logical partitions (such as vendor_dlkm)
-- Added support for flashing AK3 kernels
+- Added a presentation latency (PT) curve to the Frametime chart
+- Compare PT with SFDrop to see how dropped frames relate to the delay between a frame being ready and appearing on screen
+- PT measures only part of total touch latency and cannot indicate overall touch responsiveness on its own
+- Added CPU governor tracking for each cluster (Root only)
+- Fixed rare issues with FPS and process recording
 
-### FPS Recording
+### Live Notifications and Background Activity
 
-- Fixed partial data loss during cloud backup
+- Removed the accessibility service requirement for live notifications
+- Try the new Compatibility mode if the live notification stops updating
+- Made minor internal adjustments
+- We recommend leaving the Accessibility overlay off because it adds performance overhead
 
-### Monitor
+### Performance Tuning
 
-- You can now select CPU Cycles and IPC separately in the System Monitor
-
-### User Interface
-
-- Refreshed the icon design
-- Improved the style of dialogs and sheets on large-screen devices
-- Improved the style of some sheets
-- Kept background blur enabled for the floating-window control panel
+- Fixed cases where CPU and GPU frequency locks or CPU governor locks stopped working
+- Fixed an issue that left some system files with incorrect permissions after unlocking
+- Updated lock icons to distinguish confirmed locks from those awaiting confirmation
 
 ### Other
 
-- Added the SM8850P chip model mapping
-- Fixed foreground app detection failures in rare scenarios
+- Optimized sampling to reduce overhead
+- Renamed “Third-party scheduler” to “Third-party scheduler control”
+- Added a link to the official website on the About page
+- Updated the user manual
