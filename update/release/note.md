@@ -2,33 +2,34 @@
 
 > 服务接口已更新，后续将停止兼容旧版本，建议尽快升级
 
+### NPU 监测
+
+- 新增 NPU 监测，支持部分高通和联发科设备
+- 高通支持 HMX、HVX、CDSP 负载及 HMX、CDSP 频率监测
+- 联发科支持 MDLA、MVPU 频率监测
+- 支持在系统监视器、帧率记录和进程记录中查看
+- 帧率记录默认关闭 NPU 采集，开启后可能增加功耗
+
 ### 帧率与进程记录
 
-- 新增呈现延迟（PT）曲线，可在 FrameTime 图中查看
-- 呈现延迟可以一定程度反映画面显示延迟，可以配合 SFDrop 观察丢帧与呈现延迟之间的关系
-- 这仅是完整触控延迟的一部分，并不代表真实的触控响应速度
-- 新增各 CPU 簇的调速器记录（仅 Root）
-- 优化帧率与进程记录逻辑，解决少数情况下记录异常
+- 帧率记录支持在自动过滤结果的基础上继续手动裁切
+- 新增帧率记录详情页图表显示设置记忆功能
+- 优化手动裁切的时间轴缩放交互体验
+- 大幅优化「暗区突围」的自动过滤效果
+- 修复精确采样开启时帧率记录未完整记录硬件指标
+- 优化图表滑动选点、指示线跟随和柱状图吸附效果
 
-### 实时通知与后台运行
+### 监视器
 
-- 移除 App 实时通知对无障碍服务的依赖
-- 新增实时通知「兼容模式」，通知停止更新时可尝试开启
-- 调整一些内部逻辑
-- 不建议开启无障碍叠加层，这会带来额外的性能开销
-
-### 性能调控
-
-- 修复 CPU、GPU 频率和 CPU 调速器锁定失效的问题
-- 修复解除锁定后部分节点权限未恢复的问题
-- 优化锁定图标，区分已生效和待确认两种状态
+- 新增迷你监视器自定义显示项目、拖动排序及背景透明度调节功能
+- 新增迷你监视器功耗与温度显示选项，支持同时或交替显示
+- Shell 模式下系统监视器默认关闭 DDR 频率显示
 
 ### 其他
 
-- 优化采样逻辑，降低开销
-- 将「第三方调度」更名为「第三方调度接管」
-- 新增官方网站入口，可在「关于」页面访问
-- 更新使用手册内容
+- 在「更多功能 → 其他」中新增触控采样率测试
+- 优化上位机连接页顶栏按钮的背景模糊效果
+- 统一部分页面底部控件的间距和安全区留白
 
 ---
 
@@ -36,30 +37,31 @@
 
 > The service API has been updated. Support for older versions will be discontinued. Please update as soon as possible.
 
+### NPU Monitoring
+
+- Added NPU monitoring on select Qualcomm and MediaTek devices
+- On Qualcomm devices, you can monitor HMX, HVX, and CDSP usage and track HMX and CDSP frequencies
+- On MediaTek devices, you can track MDLA and MVPU frequencies
+- View NPU activity in the System Monitor, FPS recordings, and process recordings
+- NPU sampling is off by default for FPS recordings. Enabling it may increase power consumption
+
 ### FPS and Process Recording
 
-- Added a presentation latency (PT) curve to the Frametime chart
-- Compare PT with SFDrop to see how dropped frames relate to the delay between a frame being ready and appearing on screen
-- PT measures only part of total touch latency and cannot indicate overall touch responsiveness on its own
-- Added CPU governor tracking for each cluster (Root only)
-- Fixed rare issues with FPS and process recording
+- You can now manually trim FPS recordings after applying the auto filter
+- The FPS recording details screen now remembers which charts you choose to display
+- Improved timeline zoom gestures when trimming recordings manually
+- Significantly improved automatic filtering for Arena Breakout
+- Fixed an issue that caused FPS recordings to miss hardware samples when Precise sampling was enabled
+- Improved how the chart cursor follows your finger, selects data points, and snaps to bars
 
-### Live Notifications and Background Activity
+### Monitors
 
-- Removed the accessibility service requirement for live notifications
-- Try the new Compatibility mode if the live notification stops updating
-- Made minor internal adjustments
-- We recommend leaving the Accessibility overlay off because it adds performance overhead
-
-### Performance Tuning
-
-- Fixed cases where CPU and GPU frequency locks or CPU governor locks stopped working
-- Fixed an issue that left some system files with incorrect permissions after unlocking
-- Updated lock icons to distinguish confirmed locks from those awaiting confirmation
+- You can now choose what the Mini Monitor shows, drag groups to reorder them, and adjust background transparency
+- The Mini Monitor can now show power and temperature together or alternate between them
+- The System Monitor now hides DDR frequency by default in Shell mode
 
 ### Other
 
-- Optimized sampling to reduce overhead
-- Renamed “Third-party scheduler” to “Third-party scheduler control”
-- Added a link to the official website on the About page
-- Updated the user manual
+- Added a touch sampling rate test under More Features → Other
+- Improved the background blur behind the top bar buttons on the Desktop Connection screen
+- Made spacing and safe area padding more consistent for bottom controls across several screens

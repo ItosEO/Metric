@@ -1,5 +1,13 @@
 [
   {
+    "versionName": "v2.13.1-release",
+    "versionCode": 1335,
+    "publishedAt": "2026-12-29T17:05:59Z",
+    "channel": "release",
+    "note": "## 变更\n\n> 服务接口已更新，后续将停止兼容旧版本，建议尽快升级\n\n### NPU 监测\n\n- 新增 NPU 监测，支持部分高通和联发科设备\n- 高通支持 HMX、HVX、CDSP 负载及 HMX、CDSP 频率监测\n- 联发科支持 MDLA、MVPU 频率监测\n- 支持在系统监视器、帧率记录和进程记录中查看\n- 帧率记录默认关闭 NPU 采集，开启后可能增加功耗\n\n### 帧率与进程记录\n\n- 帧率记录支持在自动过滤结果的基础上继续手动裁切\n- 新增帧率记录详情页图表显示设置记忆功能\n- 优化手动裁切的时间轴缩放交互体验\n- 大幅优化「暗区突围」的自动过滤效果\n- 修复精确采样开启时帧率记录未完整记录硬件指标\n- 优化图表滑动选点、指示线跟随和柱状图吸附效果\n\n### 监视器\n\n- 新增迷你监视器自定义显示项目、拖动排序及背景透明度调节功能\n- 新增迷你监视器功耗与温度显示选项，支持同时或交替显示\n- Shell 模式下系统监视器默认关闭 DDR 频率显示\n\n### 其他\n\n- 在「更多功能 → 其他」中新增触控采样率测试\n- 优化上位机连接页顶栏按钮的背景模糊效果\n- 统一部分页面底部控件的间距和安全区留白\n\n---\n\n## Changes\n\n> The service API has been updated. Support for older versions will be discontinued. Please update as soon as possible.\n\n### NPU Monitoring\n\n- Added NPU monitoring on select Qualcomm and MediaTek devices\n- On Qualcomm devices, you can monitor HMX, HVX, and CDSP usage and track HMX and CDSP frequencies\n- On MediaTek devices, you can track MDLA and MVPU frequencies\n- View NPU activity in the System Monitor, FPS recordings, and process recordings\n- NPU sampling is off by default for FPS recordings. Enabling it may increase power consumption\n\n### FPS and Process Recording\n\n- You can now manually trim FPS recordings after applying the auto filter\n- The FPS recording details screen now remembers which charts you choose to display\n- Improved timeline zoom gestures when trimming recordings manually\n- Significantly improved automatic filtering for Arena Breakout\n- Fixed an issue that caused FPS recordings to miss hardware samples when Precise sampling was enabled\n- Improved how the chart cursor follows your finger, selects data points, and snaps to bars\n\n### Monitors\n\n- You can now choose what the Mini Monitor shows, drag groups to reorder them, and adjust background transparency\n- The Mini Monitor can now show power and temperature together or alternate between them\n- The System Monitor now hides DDR frequency by default in Shell mode\n\n### Other\n\n- Added a touch sampling rate test under More Features → Other\n- Improved the background blur behind the top bar buttons on the Desktop Connection screen\n- Made spacing and safe area padding more consistent for bottom controls across several screens",
+    "releaseUrl": "https://github.com/ItosEO/Metric/releases/tag/v2.13.1-release"
+  },
+  {
     "versionName": "v2.12.0-release",
     "versionCode": 1312,
     "publishedAt": "2026-12-24T05:42:14Z",
